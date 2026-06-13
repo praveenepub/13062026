@@ -1,0 +1,661 @@
+/* --- Core Variables & CSS Setup --- */
+:root {
+    --primary-blue: #2563EB;
+    --dark-bg: #050B1F;
+    --secondary-dark: #0B1228;
+    --purple: #7C3AED;
+    --white: #FFFFFF;
+    --light-bg: #F8FAFC;
+    --text-gray: #64748B;
+    --green: #10B981;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1E293B;
+    background-color: var(--white);
+    overflow-x: hidden;
+}
+
+/* Custom Scroll Targets Adjustments */
+.id-target {
+    scroll-margin-top: 85px;
+}
+
+/* Divider styling replicating strict clean lines layout */
+.section-divider {
+    border-top: 1px solid #E2E8F0;
+    margin: 0;
+    opacity: 1;
+}
+
+/* --- SECTION 1 — NAVBAR --- */
+#mainNavbar {
+    background-color: var(--dark-bg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px 0;
+    transition: background-color 0.3s ease;
+}
+
+.brand-logo-box {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--primary-blue);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 4px;
+}
+
+.brand-logo-box.mini-box {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+}
+
+.brand-title {
+    color: var(--white);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    font-size: 1.15rem;
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    color: var(--primary-blue);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 6px 15px !important;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--white) !important;
+}
+
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+    right: 15px;
+    height: 2px;
+    background-color: var(--primary-blue);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.navbar-nav .nav-link.active::after,
+.navbar-nav .nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+/* --- SECTION 2 — HERO --- */
+.hero-section {
+    background-color: var(--dark-bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-greeting {
+    color: var(--primary-blue);
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+.hero-role {
+    color: var(--primary-blue);
+    font-weight: 600;
+    font-size: 2rem;
+}
+
+.hero-desc {
+    font-size: 1.1rem;
+    max-width: 580px;
+    line-height: 1.6;
+    color: #94A3B8;
+}
+
+/* Decorative Simulated Circuit UI Graphics */
+.circuit-bg-line {
+    position: absolute;
+    background: linear-gradient(90deg, rgba(37,99,235,0.15) 0%, rgba(124,58,237,0.05) 100%);
+    z-index: 1;
+}
+.line-1 { height: 2px; width: 300px; right: 10%; top: 30%; }
+.line-2 { height: 2px; width: 200px; right: 5%; top: 60%; }
+
+/* Custom Reusable Core Buttons */
+.btn-primary-custom {
+    background-color: var(--primary-blue);
+    border: 1px solid var(--primary-blue);
+    color: var(--white);
+    padding: 10px 24px;
+    font-weight: 500;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+    color: var(--white);
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.4);
+}
+
+.btn-outline-custom {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--white);
+    padding: 10px 24px;
+    font-weight: 500;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-custom:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: var(--white);
+    color: var(--white);
+}
+
+.btn-white-custom {
+    background-color: var(--white);
+    color: var(--purple);
+    border: 1px solid var(--white);
+    padding: 12px 28px;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.btn-white-custom:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* Image Hexagon Frame/Circle Glow Styling */
+.profile-image-wrapper {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    padding: 8px;
+    border: 2px solid rgba(37, 99, 235, 0.3);
+    box-shadow: 0 0 30px rgba(37, 99, 235, 0.25), 0 0 50px rgba(124, 58, 237, 0.15);
+    z-index: 2;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--dark-bg);
+}
+
+/* --- REUSABLE WHITE SECTIONS --- */
+.section-white {
+    background-color: var(--white);
+}
+
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0F172A;
+    position: relative;
+    letter-spacing: 0.5px;
+}
+
+/* --- SECTION 3 — ABOUT --- */
+.about-paragraph {
+    color: #334155;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.info-icon {
+    font-size: 1.2rem;
+    color: var(--primary-blue);
+    width: 20px;
+}
+
+.info-item {
+    font-size: 1rem;
+    color: #334155;
+}
+
+.status-badge {
+    background-color: rgba(16, 185, 129, 0.12);
+    color: var(--green);
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* --- SECTION 4 — EDUCATION --- */
+.education-card {
+    background: var(--white);
+    border-radius: 8px;
+    border: 1px solid #E2E8F0 !important;
+}
+
+.education-icon-box {
+    width: 56px;
+    height: 56px;
+    background-color: rgba(37, 99, 235, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.edu-degree {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.edu-field {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.edu-institute {
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.cgpa-badge {
+    background-color: rgba(37, 99, 235, 0.05);
+    border: 1px solid rgba(37, 99, 235, 0.15);
+    padding: 8px 20px;
+    border-radius: 6px;
+}
+
+.cgpa-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary-blue);
+    letter-spacing: 0.5px;
+}
+
+.cgpa-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+/* --- SECTION 5 — EXPERIENCE --- */
+.timeline {
+    padding-left: 30px;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background-color: rgba(37, 99, 235, 0.2);
+}
+
+.timeline-node {
+    position: absolute;
+    left: -35px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--primary-blue);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.exp-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.exp-company {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.exp-bullets li {
+    color: #334155;
+    font-size: 0.98rem;
+}
+
+/* --- SECTION 6 — SKILLS --- */
+.skill-card {
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px;
+}
+
+.card-head-icon {
+    font-size: 1.4rem;
+}
+
+.card-head-title {
+    font-weight: 700;
+    color: #0F172A;
+    font-size: 1.1rem;
+}
+
+.progress-custom {
+    height: 6px;
+    background-color: #EDF2F7;
+    border-radius: 10px;
+    overflow: visible;
+}
+
+.progress-custom .progress-bar {
+    border-radius: 10px;
+    width: 0; /* Animated dynamically */
+    transition: width 1.2s cubic-bezier(0.1, 1, 0.1, 1);
+}
+
+.bg-purple { background-color: var(--purple); }
+.bg-green { background-color: var(--green); }
+.text-purple { color: var(--purple); }
+.text-green { color: var(--green); }
+
+/* --- SECTION 7 — PROJECTS --- */
+.project-card {
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
+}
+
+.project-img-wrapper {
+    height: 200px;
+    overflow: hidden;
+}
+
+.project-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.project-card-desc {
+    line-height: 1.5;
+}
+
+.btn-link-custom {
+    padding: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-blue);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.btn-link-custom:hover {
+    color: #1d4ed8;
+}
+
+/* --- SECTION 8 — CERTIFICATIONS --- */
+.cert-card {
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px;
+    transition: box-shadow 0.2s;
+}
+
+.cert-card:hover {
+    box-shadow: 0 8px 16px rgba(0,0,0,0.04) !important;
+}
+
+.cert-logo-wrapper {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cert-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+/* --- SECTION 9 — ACHIEVEMENTS --- */
+.achievement-card {
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px;
+}
+
+.ach-icon-box {
+    width: 48px;
+    height: 48px;
+    background-color: #F8FAFC;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ach-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+/* --- SECTION 10 — TESTIMONIALS --- */
+.testimonial-card {
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px;
+    background-color: var(--white);
+}
+
+.testimonial-avatar-box {
+    width: 80px;
+    height: 80px;
+}
+
+.testimonial-avatar-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.testi-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+.testi-role {
+    font-size: 0.85rem;
+}
+
+.testi-quote {
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.swiper-pagination-bullet-active {
+    background: var(--primary-blue) !important;
+}
+
+/* --- SECTION 11 — RESUME CTA --- */
+.resume-cta-section {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--purple) 100%);
+}
+
+.resume-cta-icon-box {
+    width: 56px;
+    height: 56px;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- SECTION 12 — CONTACT --- */
+.contact-icon-box {
+    width: 44px;
+    height: 44px;
+    background-color: rgba(37, 99, 235, 0.06);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.contact-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.contact-value {
+    font-size: 1.05rem;
+}
+
+.custom-input {
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    border-radius: 4px;
+    color: #1E293B;
+}
+
+.custom-input:focus {
+    background-color: var(--white);
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* --- SECTION 13 — FOOTER --- */
+.footer {
+    background-color: var(--secondary-dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-heading {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.footer-links li a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: color 0.2s;
+}
+
+.footer-links li a:hover {
+    color: var(--primary-blue);
+}
+
+.social-icon-link {
+    width: 38px;
+    height: 38px;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.social-icon-link:hover {
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.footer-copy {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Floating Back to Top Button Layout */
+.btn-back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    display: none;
+    z-index: 99;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 991.98s) {
+    .navbar-collapse {
+        background-color: var(--dark-bg);
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .navbar-nav .nav-link::after {
+        display: none;
+    }
+    .hero-section {
+        text-align: center;
+    }
+    .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .max-w-links {
+        max-width: 240px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .w-100-mobile {
+        width: 100% !important;
+    }
+    .w-100-mobile .btn {
+        width: 100%;
+    }
+}
